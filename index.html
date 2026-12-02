@@ -9,269 +9,230 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="images/favicon/hku_icon.jpeg" type="image/x-icon">
     <link rel="stylesheet" type="text/css" href="stylesheet.css">
-    
   </head>
 
   <body>
-    <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-      <tr style="padding:0px">
-        <td style="padding:0px">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="padding:0px">
-              <td style="padding:2.5%;width:63%;vertical-align:middle">
-                <p class="name" style="text-align: center;">
-                  Yujia Zhang （张宇嘉）
-                </p>
-                <p>
-		                Hi, I'm Yujia, a third-year PhD student at <a href="https://www.cs.hku.hk/">The University of Hong Kong</a>, 
-                    where I work on 3D understanding and representation learning. I am advised by <a href="https://hszhao.github.io/">Hengshuang Zhao</a> and <a href="https://scholar.google.com/citations?user=e38fTZQAAAAJ&amp;hl=en">Yizhou Yu</a>.
-                    I work closely with <a href="https://scholar.google.com/citations?user=yAWtq6QAAAAJ&amp;hl=en">Naiyan Wang</a> at Xiaomi.
-                </p>
-                <p>
-                    Previously, I received my bachelor's degree (2020-2024) from Zhejiang University in Control Science and ACEE in Chu Kochen Honors College.
-                  </p>
-                <p style="text-align:center">
-                  <a href="mailto:yujia.zhang.cs@gmail.com">yujia.zhang.cs[AT]gmail.com</a> &nbsp;/&nbsp;
-                  <a href="https://scholar.google.com/citations?user=Q7B9oCsAAAAJ&amp;hl=zh-CN&amp;oi=sra">Scholar</a> &nbsp;/&nbsp;
-                  <a href="https://github.com/Yujia-Zhang0913">GitHub</a>
-                </p>
-              </td>
-              <td style="padding:2.5%;width:37%;max-width:37%">
-                <a href="images/yujiazhang.jpg"><img style="width:80%;max-width:80" alt="profile photo" src="images/yujiazhang.jpg" class="hoverZoomLink"></a>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:16px;width:100%;vertical-align:middle">
-              <h2>Recent News</h2>
-                <ul style="margin: 0; padding: 0 0 0 20px;">
-                  <li>
-                    Our paper <a href="https://pointcept.github.io/Utonia/">Utonia</a> was accepted to <em>ICML 2026</em>
-                  </li>
-                  <li>
-                    Our paper <a href="https://pointcept.github.io/Concerto/">Concerto</a>
-                     was accepted to <em>NeurIPS 2025</em>
-                  </li>
-                  <li>
-                    Awarded the Hong Kong PhD Fellowship Scheme (HKPFS) for my PhD study at HKU, 2024
-                  </li>
-                  <li>
-                    Started my PhD at The University of Hong Kong, 2024
-                  </li>
-                </ul>
-            </td>
-          </tr>
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:16px;width:100%;vertical-align:middle">
-              <h2>Project</h2>
-              <br>
-                <table>
-                <tbody>
-                    <tr>
-                        <td class="left" style="padding:6px 12px 0px 0px;vertical-align:middle">
-                            <img src="./images/pointcept.png" alt="Pointcept logo" width="60" height="60">
-                        </td>
-                        <td><a href="https://github.com/Pointcept/Pointcept"><span class="papertitle">Pointcept: A Codebase for Point Cloud Perception Research</span></a>
-                            <br> Pointcept Contributors
-                            <br> <a href="https://xywu.me/research/pointcept/bib.txt">[bib]</a> &nbsp; <a href="https://github.com/Pointcept/Pointcept/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Pointcept/Pointcept?" style="vertical-align:middle;"></a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-            </td>
-          </tr>
-        </tbody></table>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;margin-bottom:-25px;"><tbody>
-              <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2>Research</h2>
-                <p>
-                  I am interested in learning representations of <b>space, motion, and physical rules</b> from video and other observations. I aim to explore how these representations can support <b>active perception and action planning</b>, helping machines recognize changes in their surroundings, decide what to observe next, and choose actions to accomplish real-world tasks.
-                </p>
-                <p>
-                  For a complete list of my publications, please see my <a href="https://scholar.google.com/citations?user=Q7B9oCsAAAAJ&amp;hl=en">Google Scholar profile</a>.
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;margin-bottom:-25px;"><tbody>
-    <tr>
-      <td style="padding:16px;width:40%;vertical-align:middle">
-        <div id="utonia" style="width:100%; aspect-ratio: 1000 / 887; overflow:hidden; position:relative;">
-          <img src="images/utonia.png" alt="Utonia teaser" style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:contain; border-radius:4px;">
+    <div class="container">
+
+      <!-- ===== Header ===== -->
+      <header class="header">
+        <div class="intro">
+          <h1 class="name">Yujia Zhang <span class="cn">张宇嘉</span></h1>
+          <p>
+            Hi, I'm Yujia, a third-year PhD student at <a href="https://www.cs.hku.hk/">The University of Hong Kong</a>,
+            advised by <a href="https://hszhao.github.io/">Hengshuang Zhao</a> and <a href="https://scholar.google.com/citations?user=e38fTZQAAAAJ&amp;hl=en">Yizhou Yu</a>.
+            I work closely with <a href="https://scholar.google.com/citations?user=yAWtq6QAAAAJ&amp;hl=en">Naiyan Wang</a> at Xiaomi.
+          </p>
+          <p>
+            Previously, I received my bachelor's degree (2020-2024) from Zhejiang University in Control Science and ACEE in Chu Kochen Honors College.
+          </p>
+          <div class="contact">
+            <a href="mailto:yujia.zhang.cs@gmail.com">yujia.zhang.cs[AT]gmail.com</a>
+            <a href="https://scholar.google.com/citations?user=Q7B9oCsAAAAJ&amp;hl=zh-CN&amp;oi=sra">Scholar</a>
+            <a href="https://github.com/Yujia-Zhang0913">GitHub</a>
+          </div>
         </div>
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-        <span class="papertitle">Utonia: Toward One Encoder for All Point Clouds</span>
-      <br>
-        <strong><a href="https://yujia-zhang0913.github.io/">Yujia Zhang</a></strong>,
-        <a href="https://xywu.me/">Xiaoyang Wu</a>,
-        <a href="https://yhyang-myron.github.io/">Yunhan Yang</a>,
-        <a href="https://scholar.google.com/citations?user=aNnPnfcAAAAJ">Xianzhe Fan</a>,
-        <a href="https://github.com/homothetic">Han Li</a>,
-        <a href="https://julianjuaner.github.io/">Yuechen Zhang</a>,
-        <a href="https://scholar.google.com/citations?user=zXqeKPgAAAAJ&amp;hl=en">Zehao Huang</a>,
-        <a href="https://scholar.google.com/citations?user=yAWtq6QAAAAJ&amp;hl=en">Naiyan Wang</a>,
-        <a href="https://hszhao.github.io/">Hengshuang Zhao</a>
-      <br>
-      <em>ICML</em>, 2026
-      <br>
-      <a href="https://arxiv.org/abs/2603.03283">[paper]</a>
-      <a href="https://pointcept.github.io/Utonia/">[page]</a>
-      <a href="https://github.com/Pointcept/Utonia">[github]</a>
-      <a href="https://huggingface.co/Pointcept/Utonia">[model]</a>
-      <a href="https://github.com/Pointcept/Utonia/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Pointcept/Utonia?" style="vertical-align:middle;"></a>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding:16px;width:40%;vertical-align:middle">
-        <div id="concerto" style="width:100%; aspect-ratio: 4 / 3; overflow:hidden; position:relative;">
-          <img src="images/concerto.png" alt="Concerto teaser" style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; border-radius:4px;">
+        <a href="images/yujiazhang.jpg"><img class="profile" alt="profile photo" src="images/yujiazhang.jpg"></a>
+      </header>
+
+      <!-- ===== News ===== -->
+      <section>
+        <h2>Recent News</h2>
+        <ul class="news">
+          <li>Our paper <a href="https://pointcept.github.io/Utonia/">Utonia</a> was accepted to <span class="venue">ICML 2026</span></li>
+          <li>Our paper <a href="https://pointcept.github.io/Concerto/">Concerto</a> was accepted to <span class="venue">NeurIPS 2025</span></li>
+          <li>Awarded the Hong Kong PhD Fellowship Scheme (HKPFS) for my PhD study at HKU, 2024</li>
+          <li>Started my PhD at The University of Hong Kong, 2024</li>
+        </ul>
+      </section>
+
+      <!-- ===== Research ===== -->
+      <section>
+        <h2>Research</h2>
+        <div class="research-statement">
+          <p>
+            I am interested in learning representations of <b>space, motion, and physical rules</b> from video and other observations, and in how these representations can drive <b>active perception and action planning</b>. My goal is a self-improving loop: machines perceive, act, and absorb feedback from their environment, turning each interaction into knowledge that makes their next observation more informed and their next action more capable.
+          </p>
         </div>
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-        <span class="papertitle">Concerto: Joint 2D-3D Self-Supervised Learning Emerges Spatial Representations</span>
-      <br>
-        <strong><a href="https://yujia-zhang0913.github.io/">Yujia Zhang</a></strong>,
-        <a href="https://xywu.me/">Xiaoyang Wu</a>,
-        <a href="https://yxlao.github.io/">Yixing Lao</a>,
-        <a href="https://wcy1122.github.io/">Chengyao Wang</a>,
-        <a href="https://scholar.google.com/citations?user=mEjhz-IAAAAJ&amp;hl=zh-TW">Zhuotao Tian</a>,
-        <a href="https://scholar.google.com/citations?user=yAWtq6QAAAAJ&amp;hl=en">Naiyan Wang</a>,
-        <a href="https://hszhao.github.io/">Hengshuang Zhao</a>
-      <br>
-      <em>NeurIPS</em>, 2025
-      <br>
-      <a href="https://arxiv.org/abs/2510.23607">[paper]</a>
-      <a href="https://pointcept.github.io/Concerto">[page]</a>
-      <a href="https://github.com/Pointcept/Concerto">[github]</a>
-      <a href="https://huggingface.co/spaces/Pointcept/Concerto">[demo]</a>
-      <a href="https://github.com/Pointcept/Concerto/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Pointcept/Concerto?" style="vertical-align:middle;"></a>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding:16px;width:40%;vertical-align:middle">
-        <div id="drivegpt4v2" style="width:100%; aspect-ratio: 16 / 9; overflow:hidden; position:relative;">
-          <img src="images/drivegpt4v2.png" alt="DriveGPT4-V2 teaser" style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; border-radius:4px;">
+        <p class="muted" style="margin-top:12px;">
+          For a complete list of my publications, please see my <a href="https://scholar.google.com/citations?user=Q7B9oCsAAAAJ&amp;hl=en">Google Scholar profile</a>.
+        </p>
+
+        <div class="paper">
+          <div class="teaser"><img src="images/utonia.png" alt="Utonia teaser"></div>
+          <div class="info">
+            <span class="papertitle">Utonia: Toward One Encoder for All Point Clouds</span>
+            <div class="authors">
+              <span class="me"><a href="https://yujia-zhang0913.github.io/">Yujia Zhang</a></span>,
+              <a href="https://xywu.me/">Xiaoyang Wu</a>,
+              <a href="https://yhyang-myron.github.io/">Yunhan Yang</a>,
+              <a href="https://scholar.google.com/citations?user=aNnPnfcAAAAJ">Xianzhe Fan</a>,
+              <a href="https://github.com/homothetic">Han Li</a>,
+              <a href="https://julianjuaner.github.io/">Yuechen Zhang</a>,
+              <a href="https://scholar.google.com/citations?user=zXqeKPgAAAAJ&amp;hl=en">Zehao Huang</a>,
+              <a href="https://scholar.google.com/citations?user=yAWtq6QAAAAJ&amp;hl=en">Naiyan Wang</a>,
+              <a href="https://hszhao.github.io/">Hengshuang Zhao</a>
+            </div>
+            <div class="meta"><span class="venue">ICML 2026</span></div>
+            <div class="links">
+              <a class="btn" href="https://arxiv.org/abs/2603.03283">paper</a>
+              <a class="btn" href="https://pointcept.github.io/Utonia/">page</a>
+              <a class="btn" href="https://github.com/Pointcept/Utonia">code</a>
+              <a class="btn" href="https://huggingface.co/Pointcept/Utonia">model</a>
+              <a href="https://github.com/Pointcept/Utonia/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Pointcept/Utonia?style=social"></a>
+            </div>
+          </div>
         </div>
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-        <span class="papertitle">DriveGPT4-V2: Harnessing Large Language Model Capabilities for Enhanced Closed-Loop Autonomous Driving</span>
-      <br>
-      <a href="https://tonyxuqaq.github.io/">Zhenhua Xu</a>,
-        Yan Bai,
-        <strong><a href="https://yujia-zhang0913.github.io/">Yujia Zhang</a></strong>,
-        <a href="https://lizhuoling.github.io/">Zhuoling Li</a>,
-        Fei Xia,
-        <a href="https://i.cs.hku.hk/~kykwong/">Kwan-Yee K. Wong</a>,
-        Jianqiang Wang,
-        <a href="https://hszhao.github.io/">Hengshuang Zhao</a>
-      <br>
-      <em>CVPR</em>, 2025
-      <br>
-      <a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Xu_DriveGPT4-V2_Harnessing_Large_Language_Model_Capabilities_for_Enhanced_Closed-Loop_Autonomous_CVPR_2025_paper.pdf">[paper]</a>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding:16px;width:40%;vertical-align:middle">
-        <div id="drivegpt4" style="width:100%; aspect-ratio: 16 / 9; overflow:hidden; position:relative;">
-          <img src="images/drivegpt4.png" alt="DriveGPT4 teaser" style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; border-radius:4px;">
+
+        <div class="paper">
+          <div class="teaser"><img src="images/concerto.png" alt="Concerto teaser"></div>
+          <div class="info">
+            <span class="papertitle">Concerto: Joint 2D-3D Self-Supervised Learning Emerges Spatial Representations</span>
+            <div class="authors">
+              <span class="me"><a href="https://yujia-zhang0913.github.io/">Yujia Zhang</a></span>,
+              <a href="https://xywu.me/">Xiaoyang Wu</a>,
+              <a href="https://yxlao.github.io/">Yixing Lao</a>,
+              <a href="https://wcy1122.github.io/">Chengyao Wang</a>,
+              <a href="https://scholar.google.com/citations?user=mEjhz-IAAAAJ&amp;hl=zh-TW">Zhuotao Tian</a>,
+              <a href="https://scholar.google.com/citations?user=yAWtq6QAAAAJ&amp;hl=en">Naiyan Wang</a>,
+              <a href="https://hszhao.github.io/">Hengshuang Zhao</a>
+            </div>
+            <div class="meta"><span class="venue">NeurIPS 2025</span></div>
+            <div class="links">
+              <a class="btn" href="https://arxiv.org/abs/2510.23607">paper</a>
+              <a class="btn" href="https://pointcept.github.io/Concerto">page</a>
+              <a class="btn" href="https://github.com/Pointcept/Concerto">code</a>
+              <a class="btn" href="https://huggingface.co/spaces/Pointcept/Concerto">demo</a>
+              <a href="https://github.com/Pointcept/Concerto/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Pointcept/Concerto?style=social"></a>
+            </div>
+          </div>
         </div>
-      </td>
-      <td style="padding:8px;width:80%;vertical-align:middle">
-      <span class="papertitle">DriveGPT4: Interpretable End-to-end Autonomous Driving via Large Language Model</span>
-      <br>
-      <a href="https://tonyxuqaq.github.io/">Zhenhua Xu</a>,
-        <strong><a href="https://yujia-zhang0913.github.io/">Yujia Zhang</a></strong>,
-        <a href="https://xieenze.github.io/">Enze Xie</a>,
-        <a href="https://zhaozhen.me/">Zhen Zhao</a>,
-        <a href="https://www.guoyongcs.com/">Yong Guo</a>,
-        <a href="https://i.cs.hku.hk/~kykwong/">Kwan-Yee K. Wong</a>,
-        <a href="https://scholar.google.com/citations?user=XboZC1AAAAAJ&amp;hl=en">Zhenguo Li</a>,
-        <a href="https://hszhao.github.io/">Hengshuang Zhao</a>
-      <br>
-      <em>RA-L</em>, 2024
-      <br>
-      <a href="https://arxiv.org/abs/2310.01412">[paper]</a>
-      <a href="https://tonyxuqaq.github.io/projects/DriveGPT4/">[page]</a>
-      </td>
-    </tr>
-          </tbody></table>
-    <table style="width:100%; margin:0 auto; border:0; border-spacing:0; padding:16px;"><tbody>
-        <tr>
-          <td>
-            <h2>Misc</h2>
-          </td>
-        </tr>
-          </tbody></table>
-          <table style="width:100%; margin:0 auto; border:0; border-spacing:0; padding:16px;"><tbody>
-            <tr>
-              <td>
-                <h2 style="font-size:16px;">Internship</h2>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:8px;width:80%;vertical-align:middle">
-                <a href="https://www.a-star.edu.sg/i2r">A*STAR I²R</a>, Research Intern supervised by <a href="https://www.a-star.edu.sg/i2r/i2r-profiles/wu-yan" >Yan Wu</a>, 2024
-              </td>
-            </tr>
-					
-            <tr>
-              <td>
-								 <h2 style="font-size:16px;">Teaching</h2>
-              </td>
-              </tr>
-            <tr>
-              <td style="padding:8px;width:80%;vertical-align:middle">
-                Teaching Assistant, Computer Programming, Fall 2025
-                <br>
-                Teaching Assistant, Computer Programming, Fall 2024
-              </td>
-            </tr>
-            <tr>
-              <td>
-								 <h2 style="font-size:16px;">Awards</h2>
-              </td>
-              </tr>
-            <tr>
-              <td style="padding:8px;width:80%;vertical-align:middle">
-                ICML Golden Reviewer, 2026.
-                <br>
-                Hong Kong PhD Fellowship Scheme (HKPFS), 2024. 
-                <br>
-                National Scholarship, 2021 &amp; 2023.
-                <br>
-                Outstanding Graduate of Zhejiang Province and Zhejiang University, 2024.
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <h2 style="font-size:16px;">Organization</h2>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:8px;width:80%;vertical-align:middle">
-                ZJUSRA, Students' Robot Association of Zhejiang University (Top 10 Club), 2020-2022
-                <br>
-                <a href="https://github.com/ZJUDancer">ZJUDancer</a>, the robot team for KidSize soccer competition of RoboCup Humanoid League in Zhejiang University, 2024
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:0px">
-                <br>
-                <p style="text-align:right;font-size:small;">
-                 Template borrowed from <a href="https://github.com/jonbarron/jonbarron_website">jonbarron</a>.
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-        </td>
-      </tr>
-    </tbody></table>
+
+        <div class="paper">
+          <div class="teaser"><img src="images/cinerecon.jpg" alt="CineRecon teaser"></div>
+          <div class="info">
+            <span class="papertitle">CineRecon: Benchmarking Frontier Models for Agentic Cinematic Reconstruction</span>
+            <div class="authors">
+              Jialei Wang,
+              <a href="https://zehanwang01.github.io/">Zehan Wang</a>,
+              <a href="https://xywu.me/">Xiaoyang Wu</a>,
+              <a href="https://scholar.google.com/citations?user=DptGMnYAAAAJ">Ziang Zhang</a>,
+              Siyu Chen,
+              Jiaer Huang,
+              <span class="me"><a href="https://yujia-zhang0913.github.io/">Yujia Zhang</a></span>,
+              <a href="https://p2333.github.io/">Tianyu Pang</a>,
+              <a href="https://hszhao.github.io/">Hengshuang Zhao</a>
+            </div>
+            <div class="meta"><span class="venue">arXiv 2026</span></div>
+            <div class="links">
+              <a class="btn" href="https://arxiv.org/abs/2610.16577">paper</a>
+              <a class="btn" href="https://cinerecon.github.io/">page</a>
+              <a class="btn" href="https://github.com/Unc1eW4ng/CineRecon">code</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper">
+          <div class="teaser"><img src="images/drivegpt4v2.png" alt="DriveGPT4-V2 teaser"></div>
+          <div class="info">
+            <span class="papertitle">DriveGPT4-V2: Harnessing Large Language Model Capabilities for Enhanced Closed-Loop Autonomous Driving</span>
+            <div class="authors">
+              <a href="https://tonyxuqaq.github.io/">Zhenhua Xu</a>,
+              Yan Bai,
+              <span class="me"><a href="https://yujia-zhang0913.github.io/">Yujia Zhang</a></span>,
+              <a href="https://lizhuoling.github.io/">Zhuoling Li</a>,
+              Fei Xia,
+              <a href="https://i.cs.hku.hk/~kykwong/">Kwan-Yee K. Wong</a>,
+              <a href="https://eng.svm.tsinghua.edu.cn/info/1025/1125.htm">Jianqiang Wang</a>,
+              <a href="https://hszhao.github.io/">Hengshuang Zhao</a>
+            </div>
+            <div class="meta"><span class="venue">CVPR 2025</span></div>
+            <div class="links">
+              <a class="btn" href="https://openaccess.thecvf.com/content/CVPR2025/papers/Xu_DriveGPT4-V2_Harnessing_Large_Language_Model_Capabilities_for_Enhanced_Closed-Loop_Autonomous_CVPR_2025_paper.pdf">paper</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper">
+          <div class="teaser"><img src="images/drivegpt4.png" alt="DriveGPT4 teaser"></div>
+          <div class="info">
+            <span class="papertitle">DriveGPT4: Interpretable End-to-end Autonomous Driving via Large Language Model</span>
+            <div class="authors">
+              <a href="https://tonyxuqaq.github.io/">Zhenhua Xu</a>,
+              <span class="me"><a href="https://yujia-zhang0913.github.io/">Yujia Zhang</a></span>,
+              <a href="https://xieenze.github.io/">Enze Xie</a>,
+              <a href="https://zhaozhen.me/">Zhen Zhao</a>,
+              <a href="https://www.guoyongcs.com/">Yong Guo</a>,
+              <a href="https://i.cs.hku.hk/~kykwong/">Kwan-Yee K. Wong</a>,
+              <a href="https://scholar.google.com/citations?user=XboZC1AAAAAJ&amp;hl=en">Zhenguo Li</a>,
+              <a href="https://hszhao.github.io/">Hengshuang Zhao</a>
+            </div>
+            <div class="meta"><span class="venue">RA-L 2024</span></div>
+            <div class="links">
+              <a class="btn" href="https://arxiv.org/abs/2310.01412">paper</a>
+              <a class="btn" href="https://tonyxuqaq.github.io/projects/DriveGPT4/">page</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Project ===== -->
+      <section>
+        <h2>Project</h2>
+        <div class="project">
+          <img class="logo" src="./images/pointcept.png" alt="Pointcept logo">
+          <div>
+            <a href="https://github.com/Pointcept/Pointcept"><span class="papertitle" style="color:inherit;margin:0;">Pointcept: A Codebase for Point Cloud Perception Research</span></a>
+            <div class="authors">Pointcept Contributors</div>
+            <div class="links" style="margin-top:4px;">
+              <a class="btn" href="https://xywu.me/research/pointcept/bib.txt">bib</a>
+              <a href="https://github.com/Pointcept/Pointcept/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Pointcept/Pointcept?style=social"></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Misc ===== -->
+      <section>
+        <h2>Misc</h2>
+        <div class="misc-grid">
+          <div>
+            <h3>Awards</h3>
+            <ul>
+              <li>ICML Golden Reviewer, 2026</li>
+              <li>Hong Kong PhD Fellowship Scheme (HKPFS), 2024</li>
+              <li>National Scholarship, 2021 &amp; 2023</li>
+              <li>Outstanding Graduate of Zhejiang Province and Zhejiang University, 2024</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Organization</h3>
+            <ul>
+              <li>ZJUSRA, Students' Robot Association of Zhejiang University (Top 10 Club), 2020-2022</li>
+              <li><a href="https://github.com/ZJUDancer">ZJUDancer</a>, the robot team for KidSize soccer competition of RoboCup Humanoid League in Zhejiang University, 2024</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Internship</h3>
+            <ul>
+              <li><a href="https://www.mi.com/">Xiaomi</a>, Research Intern supervised by <a href="https://scholar.google.com/citations?user=yAWtq6QAAAAJ&amp;hl=en">Naiyan Wang</a>, 2025.03 &ndash; 2026.12</li>
+              <li><a href="https://www.a-star.edu.sg/i2r">A*STAR I²R</a>, Research Intern supervised by <a href="https://www.a-star.edu.sg/i2r/i2r-profiles/wu-yan">Yan Wu</a>, 2023.09 &ndash; 2024.03</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Teaching</h3>
+            <ul>
+              <li>Teaching Assistant, Computer Programming, Fall 2026</li>
+              <li>Teaching Assistant, Computer Programming, Fall 2025</li>
+              <li>Teaching Assistant, Computer Programming, Fall 2024</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Template borrowed from <a href="https://github.com/jonbarron/jonbarron_website">jonbarron</a>.
+      </footer>
+    </div>
   </body>
 </html>
