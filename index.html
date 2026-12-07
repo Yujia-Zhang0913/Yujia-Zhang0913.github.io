@@ -64,6 +64,26 @@
       </div>
     </nav>
 
+    <!-- ===== Dedicated Top ASCII Fish Strip (No Tank Box, Blends into Page) ===== -->
+    <div class="pond-strip">
+      <div id="pond-stage" class="pond-stage" aria-label="Interactive ASCII fish pond — click to feed or pet a fish">
+        <canvas id="pond-canvas" class="pond-canvas"></canvas>
+      </div>
+      <div class="pond-bar">
+        <span class="pond-hint">
+          <span class="pond-counter" title="Global feeding count across all visitors">
+            <span class="pond-dot" aria-hidden="true"></span>
+            <span>Feeding <strong id="pond-count">#&hellip;</strong></span>
+          </span>
+          <span class="pond-tip">click above to feed &middot; click a fish to pet</span>
+        </span>
+        <div class="pond-actions">
+          <button id="pond-feed-btn" class="pond-btn" type="button">Feed</button>
+          <button id="pond-add-btn" class="pond-btn" type="button">+ Fish</button>
+        </div>
+      </div>
+    </div>
+
     <div class="container">
 
       <!-- ===== Header ===== -->
@@ -546,6 +566,458 @@
             closeLightbox();
           }
         });
+
+        // 5. Dedicated Top ASCII Fish Strip + Global Visitor Feeding Counter
+        (function initAsciiPond() {
+          var pondEl = document.getElementById('pond-stage');
+          var canvas = document.getElementById('pond-canvas');
+          if (!pondEl || !canvas || !canvas.getContext) return;
+
+          var ctx = canvas.getContext('2d');
+          var countEl = document.getElementById('pond-count');
+          var COUNTER_BASE = 'https://abacus.jasoncameron.dev';
+          var COUNTER_NS = 'yujia-zhang0913.github.io';
+          var COUNTER_KEY = 'fish-feedings';
+          var CACHE_KEY = 'yujia_pond_global_feed_count';
+          var MAX_FISH = 10;
+          var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          var SPECIES = [
+            { right: '><(((º>', left: '<º)))><', size: 19, speed: 0.96, light: '#0284c7', dark: '#38e8ff', glow: '#00d8ff' },
+            { right: '><((°>',  left: '<°))><',  size: 16, speed: 1.15, light: '#0d9488', dark: '#34f5c5', glow: '#10b981' },
+            { right: '><(((°>', left: '<°)))><', size: 18, speed: 1.02, light: '#2563eb', dark: '#60a5fa', glow: '#3b82f6' },
+            { right: '><((º>',  left: '<º))><',  size: 16, speed: 1.18, light: '#d97706', dark: '#fde047', glow: '#facc15' },
+            { right: '><>',     left: '<><',     size: 14, speed: 1.32, light: '#db2777', dark: '#fb7185', glow: '#f43f5e' }
+          ];
+
+          var pond = {
+            w: 960,
+            h: 340,
+            globalFeeds: 0,
+            fish: [],
+            foods: [],
+            bubbles: [],
+            ripples: [],
+            pops: [],
+            kelps: [],
+            pointer: { x: -999, y: -999, vx: 0, vy: 0, active: false }
+          };
+
+          function renderCount() {
+            if (countEl) {
+              countEl.textContent = '#' + pond.globalFeeds.toLocaleString();
+            }
+          }
+
+          function cacheCount(val) {
+            try { localStorage.setItem(CACHE_KEY, String(val)); } catch (e) {}
+          }
+
+          function loadGlobalCount() {
+            try {
+              var cached = parseInt(localStorage.getItem(CACHE_KEY), 10);
+              if (!isNaN(cached) && cached >= 0) {
+                pond.globalFeeds = cached;
+                renderCount();
+              }
+            } catch (e) {}
+
+            fetch(COUNTER_BASE + '/get/' + COUNTER_NS + '/' + COUNTER_KEY)
+              .then(function (res) {
+                if (res.status === 404) return { value: 0 };
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+              })
+              .then(function (data) {
+                if (data && typeof data.value === 'number') {
+                  pond.globalFeeds = Math.max(pond.globalFeeds, data.value);
+                  cacheCount(pond.globalFeeds);
+                  renderCount();
+                }
+              })
+              .catch(function () {
+                renderCount();
+              });
+          }
+
+          function recordGlobalFeeding(popX, popY) {
+            // Optimistic immediate feedback
+            pond.globalFeeds += 1;
+            cacheCount(pond.globalFeeds);
+            renderCount();
+            addPop(popX, popY - 12, '#' + pond.globalFeeds, 'cyan');
+
+            // Atomically increment shared global counter for all visitors
+            fetch(COUNTER_BASE + '/hit/' + COUNTER_NS + '/' + COUNTER_KEY)
+              .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+              })
+              .then(function (data) {
+                if (data && typeof data.value === 'number' && data.value > pond.globalFeeds) {
+                  pond.globalFeeds = data.value;
+                  cacheCount(pond.globalFeeds);
+                  renderCount();
+                }
+              })
+              .catch(function () {});
+          }
+
+          function makeFish(opts) {
+            opts = opts || {};
+            var spIdx = typeof opts.spIdx === 'number' ? opts.spIdx : Math.floor(Math.random() * SPECIES.length);
+            var sp = SPECIES[spIdx % SPECIES.length];
+            var dir = Math.random() < 0.5 ? 1 : -1;
+            return {
+              x: typeof opts.x === 'number' ? opts.x : 70 + Math.random() * Math.max(120, pond.w - 140),
+              y: typeof opts.y === 'number' ? opts.y : 34 + Math.random() * Math.max(120, pond.h - 90),
+              vx: dir * (0.55 + Math.random() * 0.45) * sp.speed,
+              vy: 0,
+              dir: dir,
+              sp: sp,
+              phase: Math.random() * Math.PI * 2,
+              happy: 0,
+              wiggle: 0
+            };
+          }
+
+          function rebuildKelps() {
+            var anchors = [0.07, 0.14, 0.27, 0.45, 0.62, 0.77, 0.89, 0.94];
+            pond.kelps = anchors.map(function (ratio, i) {
+              return { x: pond.w * ratio, segs: 2 + (i % 2), phase: i * 1.15 };
+            });
+          }
+
+          function initPond() {
+            pond.fish = [
+              makeFish({ x: pond.w * 0.22, y: pond.h * 0.48, spIdx: 0 }),
+              makeFish({ x: pond.w * 0.74, y: pond.h * 0.34, spIdx: 1 }),
+              makeFish({ x: pond.w * 0.42, y: pond.h * 0.62, spIdx: 3 }),
+              makeFish({ x: pond.w * 0.60, y: pond.h * 0.50, spIdx: 2 }),
+              makeFish({ x: pond.w * 0.34, y: pond.h * 0.28, spIdx: 4 })
+            ];
+
+            pond.bubbles = [];
+            for (var i = 0; i < 12; i++) {
+              pond.bubbles.push({
+                x: 24 + Math.random() * Math.max(100, pond.w - 48),
+                y: Math.random() * pond.h,
+                vy: -(0.3 + Math.random() * 0.45),
+                char: Math.random() < 0.6 ? 'o' : (Math.random() < 0.65 ? '°' : 'O'),
+                size: 11 + Math.random() * 5,
+                phase: Math.random() * Math.PI * 2
+              });
+            }
+            rebuildKelps();
+            loadGlobalCount();
+          }
+
+          function addPop(x, y, text, tone) {
+            pond.pops.push({ x: x, y: y, text: text, tone: tone || 'gold', life: 1.0 });
+          }
+
+          function addRipple(x, y) {
+            pond.ripples.push({ x: x, y: y, r: 4, life: 1.0 });
+          }
+
+          function spawnBubbles(x, y, count) {
+            for (var i = 0; i < count; i++) {
+              pond.bubbles.push({
+                x: x + (Math.random() - 0.5) * 18,
+                y: y + (Math.random() - 0.5) * 8,
+                vy: -(0.55 + Math.random() * 0.45),
+                char: Math.random() < 0.5 ? '°' : 'o',
+                size: 11 + Math.random() * 4,
+                phase: Math.random() * Math.PI * 2
+              });
+            }
+            while (pond.bubbles.length > 26) pond.bubbles.shift();
+          }
+
+          function dropFood(x, y, count) {
+            count = count || 3;
+            addRipple(x, y);
+            for (var i = 0; i < count; i++) {
+              var isRed = Math.random() < 0.45;
+              pond.foods.push({
+                x: Math.max(24, Math.min(pond.w - 24, x + (Math.random() - 0.5) * 34)),
+                y: Math.max(14, Math.min(pond.h - 24, y + (Math.random() - 0.5) * 14)),
+                vy: 0.25 + Math.random() * 0.22,
+                vx: (Math.random() - 0.5) * 0.22,
+                char: isRed ? '•' : '♦',
+                isRed: isRed,
+                age: 0
+              });
+            }
+            if (pond.foods.length > 24) pond.foods.splice(0, pond.foods.length - 24);
+            recordGlobalFeeding(x, y);
+          }
+
+          function syncSize() {
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var rect = pondEl.getBoundingClientRect();
+            var w = Math.max(300, Math.floor(rect.width));
+            var h = Math.max(120, Math.floor(rect.height));
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            pond.w = w;
+            pond.h = h;
+            rebuildKelps();
+          }
+
+          function handleFeedOrPet(clientX, clientY) {
+            var rect = pondEl.getBoundingClientRect();
+            var x = clientX - rect.left;
+            var y = clientY - rect.top;
+
+            // Click directly on a fish -> pet interaction
+            var petted = null;
+            var bestD = 34;
+            for (var i = 0; i < pond.fish.length; i++) {
+              var f = pond.fish[i];
+              var d = Math.hypot(f.x - x, f.y - y);
+              if (d < bestD) {
+                bestD = d;
+                petted = f;
+              }
+            }
+
+            if (petted) {
+              petted.happy = 1.0;
+              petted.wiggle = 1.0;
+              petted.vx += (petted.dir || 1) * 1.6;
+              var emotes = ['<3', '♪', '✦', '^_^'];
+              addPop(petted.x, petted.y - 16, emotes[Math.floor(Math.random() * emotes.length)], 'pink');
+              spawnBubbles(petted.x, petted.y - 6, 3);
+              addRipple(petted.x, petted.y);
+              return;
+            }
+
+            dropFood(x, y, 3);
+          }
+
+          pondEl.addEventListener('click', function (e) {
+            if (e.target.closest('a, button')) return;
+            handleFeedOrPet(e.clientX, e.clientY);
+          });
+
+          pondEl.addEventListener('mousemove', function (e) {
+            var rect = pondEl.getBoundingClientRect();
+            var nx = e.clientX - rect.left;
+            var ny = e.clientY - rect.top;
+            pond.pointer.vx = pond.pointer.active ? nx - pond.pointer.x : 0;
+            pond.pointer.vy = pond.pointer.active ? ny - pond.pointer.y : 0;
+            pond.pointer.x = nx;
+            pond.pointer.y = ny;
+            pond.pointer.active = true;
+          });
+
+          pondEl.addEventListener('mouseleave', function () {
+            pond.pointer.active = false;
+          });
+
+          document.getElementById('pond-feed-btn').addEventListener('click', function () {
+            var rx = pond.w * (0.2 + Math.random() * 0.6);
+            dropFood(rx, 30, 3);
+          });
+
+          document.getElementById('pond-add-btn').addEventListener('click', function () {
+            if (pond.fish.length >= MAX_FISH) {
+              showToast('Pond is full (' + MAX_FISH + ' fish max)');
+              return;
+            }
+            var nf = makeFish({ x: pond.w * (0.25 + Math.random() * 0.5), y: 42 });
+            pond.fish.push(nf);
+            addPop(nf.x, nf.y - 12, '✦', 'cyan');
+            spawnBubbles(nf.x, nf.y, 3);
+          });
+
+          function tick(now) {
+            var t = now * 0.001;
+            var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            var w = pond.w;
+            var h = pond.h;
+
+            ctx.clearRect(0, 0, w, h);
+            ctx.save();
+            ctx.globalAlpha = isDark ? 0.96 : 0.86;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            // 1. Subtle kelp along the bottom of the top strip
+            for (var k = 0; k < pond.kelps.length; k++) {
+              var kelp = pond.kelps[k];
+              for (var s = 0; s < kelp.segs; s++) {
+                var sway = reduceMotion ? 0 : Math.sin(t * 1.4 + kelp.phase + s * 0.75) * (2.5 + s * 1.8);
+                var ch = s % 2 === 0 ? '{' : '}';
+                ctx.font = '600 ' + (16 - s * 1.5) + 'px "JetBrains Mono", ui-monospace, monospace';
+                ctx.fillStyle = isDark ? '#22f5a6' : '#0f766e';
+                ctx.shadowColor = isDark ? '#10b981' : 'transparent';
+                ctx.shadowBlur = isDark ? 10 : 0;
+                ctx.fillText(ch, kelp.x + sway, h - 12 - s * 15);
+              }
+            }
+
+            // 2. Water ripples
+            for (var r = pond.ripples.length - 1; r >= 0; r--) {
+              var rp = pond.ripples[r];
+              rp.r += 0.9;
+              rp.life -= 0.032;
+              if (rp.life <= 0) { pond.ripples.splice(r, 1); continue; }
+              ctx.shadowBlur = 0;
+              ctx.strokeStyle = isDark
+                ? 'rgba(56, 232, 255, ' + (rp.life * 0.55) + ')'
+                : 'rgba(2, 132, 199, ' + (rp.life * 0.45) + ')';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.45, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            // 3. Rising bubbles
+            for (var b = 0; b < pond.bubbles.length; b++) {
+              var bub = pond.bubbles[b];
+              if (!reduceMotion) bub.y += bub.vy;
+              if (bub.y < 10) {
+                bub.y = h - 8;
+                bub.x = 24 + Math.random() * Math.max(80, w - 48);
+              }
+              var bx = bub.x + (reduceMotion ? 0 : Math.sin(t * 2 + bub.phase) * 3);
+              ctx.font = '500 ' + bub.size + 'px "JetBrains Mono", ui-monospace, monospace';
+              ctx.fillStyle = isDark ? '#4cc9ff' : '#38bdf8';
+              ctx.shadowColor = isDark ? '#0ea5e9' : 'transparent';
+              ctx.shadowBlur = isDark ? 8 : 0;
+              ctx.fillText(bub.char, bx, bub.y);
+            }
+
+            // 4. Falling food pellets
+            for (var fi = pond.foods.length - 1; fi >= 0; fi--) {
+              var food = pond.foods[fi];
+              food.age++;
+              if (food.age > 900) { pond.foods.splice(fi, 1); continue; }
+              food.y += food.vy;
+              food.x += food.vx + Math.sin(t * 3 + fi) * 0.1;
+              if (food.y > h - 18) {
+                food.y = h - 18;
+                food.vy = 0;
+                food.vx = 0;
+              }
+              ctx.font = '700 15px "JetBrains Mono", ui-monospace, monospace';
+              ctx.fillStyle = food.isRed
+                ? (isDark ? '#ff4d6d' : '#e11d48')
+                : (isDark ? '#fde047' : '#d97706');
+              ctx.shadowColor = isDark ? (food.isRed ? '#ff2a55' : '#facc15') : 'transparent';
+              ctx.shadowBlur = isDark ? 9 : 0;
+              ctx.fillText(food.char, food.x, food.y);
+            }
+
+            // 5. Swimming Fish (fixed sizes, no growth)
+            var pSpeed = Math.hypot(pond.pointer.vx, pond.pointer.vy);
+            for (var i = 0; i < pond.fish.length; i++) {
+              var f = pond.fish[i];
+              var sp = f.sp;
+
+              if (!reduceMotion) {
+                var target = null;
+                var minDist = 300;
+                for (var j = 0; j < pond.foods.length; j++) {
+                  var fd = pond.foods[j];
+                  var dist = Math.hypot(fd.x - f.x, fd.y - f.y);
+                  if (dist < minDist) {
+                    minDist = dist;
+                    target = fd;
+                  }
+                }
+
+                if (target) {
+                  var dx = target.x - f.x;
+                  var dy = target.y - f.y;
+                  var d = Math.max(1, Math.hypot(dx, dy));
+                  var chase = 2.0 * sp.speed;
+                  f.vx += ((dx / d) * chase - f.vx) * 0.09;
+                  f.vy += ((dy / d) * chase - f.vy) * 0.09;
+
+                  if (d < 22) {
+                    var idx = pond.foods.indexOf(target);
+                    if (idx !== -1) {
+                      pond.foods.splice(idx, 1);
+                      f.happy = 1.0;
+                      f.wiggle = 0.8;
+                      spawnBubbles(f.x, f.y - 6, 2);
+                    }
+                  }
+                } else {
+                  if (pond.pointer.active) {
+                    var mdx = f.x - pond.pointer.x;
+                    var mdy = f.y - pond.pointer.y;
+                    var md = Math.hypot(mdx, mdy);
+                    if (md > 1 && md < 85 && pSpeed > 18) {
+                      f.vx += (mdx / md) * 0.45;
+                      f.vy += (mdy / md) * 0.35;
+                      f.wiggle = Math.max(f.wiggle, 0.7);
+                    } else if (md > 42 && md < 145 && pSpeed > 0.5 && pSpeed < 8) {
+                      f.vx -= (mdx / md) * 0.025;
+                      f.vy -= (mdy / md) * 0.018;
+                    }
+                  }
+                  var cruise = f.dir * 0.68 * sp.speed;
+                  f.vx += (cruise - f.vx) * 0.03;
+                  f.vy += (Math.sin(t * 1.3 + f.phase) * 0.2 - f.vy) * 0.04;
+                }
+
+                f.x += f.vx;
+                f.y += f.vy;
+                if (Math.abs(f.vx) > 0.14) f.dir = f.vx >= 0 ? 1 : -1;
+
+                var padX = 48;
+                if (f.x < padX) { f.x = padX; f.vx = Math.abs(f.vx) + 0.35; f.dir = 1; }
+                if (f.x > w - padX) { f.x = w - padX; f.vx = -Math.abs(f.vx) - 0.35; f.dir = -1; }
+                if (f.y < 22) { f.y = 22; f.vy = Math.abs(f.vy); }
+                if (f.y > h - 30) { f.y = h - 30; f.vy = -Math.abs(f.vy); }
+              }
+
+              f.happy *= 0.94;
+              f.wiggle *= 0.91;
+
+              var bob = reduceMotion ? 0 : Math.sin(t * 2.5 + f.phase) * 2.4 + Math.sin(t * 18) * f.wiggle * 2.8;
+              var glyph = f.dir >= 0 ? sp.right : sp.left;
+
+              ctx.font = '700 ' + sp.size + 'px "JetBrains Mono", ui-monospace, monospace';
+              ctx.fillStyle = isDark ? sp.dark : sp.light;
+              ctx.shadowColor = isDark ? sp.glow : 'transparent';
+              ctx.shadowBlur = isDark ? (12 + f.happy * 14) : 0;
+              ctx.fillText(glyph, f.x, f.y + bob);
+            }
+
+            // 6. Floating pops (#N feeding number, <3, ♪)
+            for (var p = pond.pops.length - 1; p >= 0; p--) {
+              var pop = pond.pops[p];
+              pop.y -= 0.65;
+              pop.life -= 0.022;
+              if (pop.life <= 0) { pond.pops.splice(p, 1); continue; }
+              ctx.shadowBlur = 0;
+              ctx.font = '700 12.5px "JetBrains Mono", ui-monospace, monospace';
+              var color = pop.tone === 'pink'
+                ? (isDark ? 'rgba(251,113,133,' : 'rgba(219,39,119,')
+                : pop.tone === 'cyan'
+                  ? (isDark ? 'rgba(56,232,255,' : 'rgba(2,132,199,')
+                  : (isDark ? 'rgba(253,224,71,' : 'rgba(217,119,6,');
+              ctx.fillStyle = color + pop.life + ')';
+              ctx.fillText(pop.text, pop.x, pop.y);
+            }
+
+            ctx.restore();
+            pond.pointer.vx *= 0.6;
+            pond.pointer.vy *= 0.6;
+            requestAnimationFrame(tick);
+          }
+
+          window.addEventListener('resize', syncSize);
+          syncSize();
+          initPond();
+          requestAnimationFrame(tick);
+        })();
       })();
     </script>
   </body>
