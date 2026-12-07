@@ -972,10 +972,10 @@
                 }
 
                 var speedMag = Math.hypot(f.vx, f.vy);
-                f.swimPhase += 0.085 + speedMag * 0.085 + f.wiggle * 0.24;
+                f.swimPhase += 0.055 + speedMag * 0.055 + f.wiggle * 0.16;
 
                 // Subtle propulsion surge synchronized with tail kick
-                var surge = Math.max(0, Math.cos(f.swimPhase)) * (0.14 + f.wiggle * 0.25);
+                var surge = Math.max(0, Math.cos(f.swimPhase)) * (0.06 + f.wiggle * 0.12);
                 f.x += f.vx + f.dir * surge;
                 f.y += f.vy;
                 if (Math.abs(f.vx) > 0.14) f.dir = f.vx >= 0 ? 1 : -1;
@@ -990,7 +990,7 @@
               f.happy *= 0.94;
               f.wiggle *= 0.91;
 
-              var bob = reduceMotion ? 0 : Math.sin(t * 2.2 + f.phase) * 1.6;
+              var bob = reduceMotion ? 0 : Math.sin(t * 1.8 + f.phase) * 1.0;
               var glyph = f.dir >= 0 ? sp.right : sp.left;
 
               ctx.font = '600 ' + sp.size + 'px "JetBrains Mono", ui-monospace, monospace';
@@ -1001,21 +1001,21 @@
               if (reduceMotion) {
                 ctx.fillText(glyph, Math.round(f.x), Math.round(f.y + bob));
               } else {
-                // Per-character swimming animation: elastic stretch + traveling head-to-tail S-wave + tail-fin flick
+                // Gentle per-character swimming: subtle stretch + soft head-to-tail S-wave
                 var len = glyph.length;
                 var charW = ctx.measureText('0').width;
-                var stretch = 1 + Math.sin(f.swimPhase) * (0.11 + f.wiggle * 0.08);
+                var stretch = 1 + Math.sin(f.swimPhase) * (0.05 + f.wiggle * 0.04);
                 var stepW = charW * stretch;
                 var startX = f.x - ((len - 1) * stepW) / 2;
-                var tailSwing = Math.sin(f.swimPhase - 1.9);
+                var tailSwing = Math.sin(f.swimPhase - 1.6);
 
                 for (var ci = 0; ci < len; ci++) {
                   var ch = glyph.charAt(ci);
                   var isTailTip = f.dir >= 0 ? (ci === 0) : (ci === len - 1);
                   var isMouth = f.dir >= 0 ? (ci === len - 1) : (ci === 0);
 
-                  // Tail-fin ASCII flick at peak swing
-                  if (isTailTip && Math.abs(tailSwing) > 0.58) {
+                  // Soft tail-fin ASCII flick at peak swing
+                  if (isTailTip && Math.abs(tailSwing) > 0.78) {
                     ch = f.dir >= 0 ? '}' : '{';
                   }
                   // Brief chomp right after eating a pellet
@@ -1023,20 +1023,18 @@
                     ch = '=';
                   }
 
-                  // Quadratic amplitude from steady head (0) to lively tail (1)
+                  // Gentle quadratic amplitude from steady head (0) to soft tail (1)
                   var fromHead = len > 1
                     ? (f.dir >= 0 ? (len - 1 - ci) / (len - 1) : ci / (len - 1))
                     : 0;
-                  var amp = fromHead * fromHead * (2.6 + f.wiggle * 2.4);
-                  var waveY = Math.sin(f.swimPhase - fromHead * 1.9) * amp;
-
-                  // Slight longitudinal compression wave along the body
-                  var waveX = Math.cos(f.swimPhase - fromHead * 1.4) * fromHead * 0.9 * (f.dir >= 0 ? -1 : 1);
+                  var amp = fromHead * fromHead * (1.25 + f.wiggle * 1.2);
+                  var waveY = Math.sin(f.swimPhase - fromHead * 1.6) * amp;
+                  var waveX = Math.cos(f.swimPhase - fromHead * 1.3) * fromHead * 0.4 * (f.dir >= 0 ? -1 : 1);
 
                   ctx.fillText(
                     ch,
-                    Math.round(startX + ci * stepW + waveX),
-                    Math.round(f.y + bob + waveY)
+                    Math.round((startX + ci * stepW + waveX) * 2) / 2,
+                    Math.round((f.y + bob + waveY) * 2) / 2
                   );
                 }
               }
