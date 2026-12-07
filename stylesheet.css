@@ -200,7 +200,7 @@ p:last-child {
 .pond-stage {
   position: relative;
   width: 100%;
-  height: 158px;
+  height: 142px;
   overflow: hidden;
   cursor: crosshair;
   user-select: none;

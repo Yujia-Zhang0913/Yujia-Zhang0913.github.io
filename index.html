@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
 
-    <link rel="stylesheet" type="text/css" href="stylesheet.css">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261207">
 
     <!-- Prevent light/dark theme flash before first paint -->
     <script>
@@ -583,11 +583,11 @@
           var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
           var SPECIES = [
-            { right: '><(((º>', left: '<º)))><', size: 19, speed: 0.96, light: '#0284c7', dark: '#38e8ff', glow: '#00d8ff' },
-            { right: '><((°>',  left: '<°))><',  size: 16, speed: 1.15, light: '#0d9488', dark: '#34f5c5', glow: '#10b981' },
-            { right: '><(((°>', left: '<°)))><', size: 18, speed: 1.02, light: '#2563eb', dark: '#60a5fa', glow: '#3b82f6' },
-            { right: '><((º>',  left: '<º))><',  size: 16, speed: 1.18, light: '#d97706', dark: '#fde047', glow: '#facc15' },
-            { right: '><>',     left: '<><',     size: 14, speed: 1.32, light: '#db2777', dark: '#fb7185', glow: '#f43f5e' }
+            { right: '><(((º>', left: '<º)))><', size: 14.5, speed: 0.92, light: '#0284c7', dark: '#38e8ff', glow: '#00d8ff' },
+            { right: '><((°>',  left: '<°))><',  size: 13.0, speed: 1.08, light: '#0d9488', dark: '#34f5c5', glow: '#10b981' },
+            { right: '><(((°>', left: '<°)))><', size: 14.0, speed: 0.98, light: '#2563eb', dark: '#60a5fa', glow: '#3b82f6' },
+            { right: '><((º>',  left: '<º))><',  size: 12.5, speed: 1.12, light: '#d97706', dark: '#fde047', glow: '#facc15' },
+            { right: '><>',     left: '<><',     size: 11.5, speed: 1.24, light: '#db2777', dark: '#fb7185', glow: '#f43f5e' }
           ];
 
           var pond = {
@@ -702,9 +702,9 @@
               pond.bubbles.push({
                 x: 24 + Math.random() * Math.max(100, pond.w - 48),
                 y: Math.random() * pond.h,
-                vy: -(0.3 + Math.random() * 0.45),
+                vy: -(0.28 + Math.random() * 0.4),
                 char: Math.random() < 0.6 ? 'o' : (Math.random() < 0.65 ? '°' : 'O'),
-                size: 11 + Math.random() * 5,
+                size: 9 + Math.random() * 3.5,
                 phase: Math.random() * Math.PI * 2
               });
             }
@@ -723,11 +723,11 @@
           function spawnBubbles(x, y, count) {
             for (var i = 0; i < count; i++) {
               pond.bubbles.push({
-                x: x + (Math.random() - 0.5) * 18,
+                x: x + (Math.random() - 0.5) * 16,
                 y: y + (Math.random() - 0.5) * 8,
-                vy: -(0.55 + Math.random() * 0.45),
+                vy: -(0.48 + Math.random() * 0.38),
                 char: Math.random() < 0.5 ? '°' : 'o',
-                size: 11 + Math.random() * 4,
+                size: 9 + Math.random() * 3,
                 phase: Math.random() * Math.PI * 2
               });
             }
@@ -754,12 +754,16 @@
           }
 
           function syncSize() {
-            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var dpr = Math.min(window.devicePixelRatio || 1, 3);
             var rect = pondEl.getBoundingClientRect();
-            var w = Math.max(300, Math.floor(rect.width));
-            var h = Math.max(120, Math.floor(rect.height));
-            canvas.width = w * dpr;
-            canvas.height = h * dpr;
+            var w = Math.max(300, Math.round(rect.width));
+            var h = Math.max(110, Math.round(rect.height));
+            var targetW = Math.round(w * dpr);
+            var targetH = Math.round(h * dpr);
+            if (canvas.width !== targetW || canvas.height !== targetH) {
+              canvas.width = targetW;
+              canvas.height = targetH;
+            }
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             pond.w = w;
             pond.h = h;
@@ -849,27 +853,27 @@
             for (var k = 0; k < pond.kelps.length; k++) {
               var kelp = pond.kelps[k];
               for (var s = 0; s < kelp.segs; s++) {
-                var sway = reduceMotion ? 0 : Math.sin(t * 1.4 + kelp.phase + s * 0.75) * (2.5 + s * 1.8);
+                var sway = reduceMotion ? 0 : Math.sin(t * 1.4 + kelp.phase + s * 0.75) * (2 + s * 1.4);
                 var ch = s % 2 === 0 ? '{' : '}';
-                ctx.font = '600 ' + (16 - s * 1.5) + 'px "JetBrains Mono", ui-monospace, monospace';
+                ctx.font = '500 ' + (13.5 - s * 1.2) + 'px "JetBrains Mono", ui-monospace, monospace';
                 ctx.fillStyle = isDark ? '#22f5a6' : '#0f766e';
                 ctx.shadowColor = isDark ? '#10b981' : 'transparent';
-                ctx.shadowBlur = isDark ? 10 : 0;
-                ctx.fillText(ch, kelp.x + sway, h - 12 - s * 15);
+                ctx.shadowBlur = isDark ? 5 : 0;
+                ctx.fillText(ch, Math.round(kelp.x + sway), Math.round(h - 10 - s * 13));
               }
             }
 
             // 2. Water ripples
             for (var r = pond.ripples.length - 1; r >= 0; r--) {
               var rp = pond.ripples[r];
-              rp.r += 0.9;
-              rp.life -= 0.032;
+              rp.r += 0.85;
+              rp.life -= 0.034;
               if (rp.life <= 0) { pond.ripples.splice(r, 1); continue; }
               ctx.shadowBlur = 0;
               ctx.strokeStyle = isDark
-                ? 'rgba(56, 232, 255, ' + (rp.life * 0.55) + ')'
-                : 'rgba(2, 132, 199, ' + (rp.life * 0.45) + ')';
-              ctx.lineWidth = 1.2;
+                ? 'rgba(56, 232, 255, ' + (rp.life * 0.5) + ')'
+                : 'rgba(2, 132, 199, ' + (rp.life * 0.4) + ')';
+              ctx.lineWidth = 1;
               ctx.beginPath();
               ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.45, 0, 0, Math.PI * 2);
               ctx.stroke();
@@ -883,12 +887,12 @@
                 bub.y = h - 8;
                 bub.x = 24 + Math.random() * Math.max(80, w - 48);
               }
-              var bx = bub.x + (reduceMotion ? 0 : Math.sin(t * 2 + bub.phase) * 3);
-              ctx.font = '500 ' + bub.size + 'px "JetBrains Mono", ui-monospace, monospace';
+              var bx = bub.x + (reduceMotion ? 0 : Math.sin(t * 2 + bub.phase) * 2.5);
+              ctx.font = '500 ' + bub.size.toFixed(1) + 'px "JetBrains Mono", ui-monospace, monospace';
               ctx.fillStyle = isDark ? '#4cc9ff' : '#38bdf8';
               ctx.shadowColor = isDark ? '#0ea5e9' : 'transparent';
-              ctx.shadowBlur = isDark ? 8 : 0;
-              ctx.fillText(bub.char, bx, bub.y);
+              ctx.shadowBlur = isDark ? 4 : 0;
+              ctx.fillText(bub.char, Math.round(bx), Math.round(bub.y));
             }
 
             // 4. Falling food pellets
@@ -898,18 +902,18 @@
               if (food.age > 900) { pond.foods.splice(fi, 1); continue; }
               food.y += food.vy;
               food.x += food.vx + Math.sin(t * 3 + fi) * 0.1;
-              if (food.y > h - 18) {
-                food.y = h - 18;
+              if (food.y > h - 12) {
+                food.y = h - 12;
                 food.vy = 0;
                 food.vx = 0;
               }
-              ctx.font = '700 15px "JetBrains Mono", ui-monospace, monospace';
+              ctx.font = '600 12.5px "JetBrains Mono", ui-monospace, monospace';
               ctx.fillStyle = food.isRed
                 ? (isDark ? '#ff4d6d' : '#e11d48')
                 : (isDark ? '#fde047' : '#d97706');
               ctx.shadowColor = isDark ? (food.isRed ? '#ff2a55' : '#facc15') : 'transparent';
-              ctx.shadowBlur = isDark ? 9 : 0;
-              ctx.fillText(food.char, food.x, food.y);
+              ctx.shadowBlur = isDark ? 5 : 0;
+              ctx.fillText(food.char, Math.round(food.x), Math.round(food.y));
             }
 
             // 5. Swimming Fish (fixed sizes, no growth)
@@ -980,31 +984,31 @@
               f.happy *= 0.94;
               f.wiggle *= 0.91;
 
-              var bob = reduceMotion ? 0 : Math.sin(t * 2.5 + f.phase) * 2.4 + Math.sin(t * 18) * f.wiggle * 2.8;
+              var bob = reduceMotion ? 0 : Math.sin(t * 2.5 + f.phase) * 2.0 + Math.sin(t * 18) * f.wiggle * 2.4;
               var glyph = f.dir >= 0 ? sp.right : sp.left;
 
-              ctx.font = '700 ' + sp.size + 'px "JetBrains Mono", ui-monospace, monospace';
+              ctx.font = '600 ' + sp.size + 'px "JetBrains Mono", ui-monospace, monospace';
               ctx.fillStyle = isDark ? sp.dark : sp.light;
               ctx.shadowColor = isDark ? sp.glow : 'transparent';
-              ctx.shadowBlur = isDark ? (12 + f.happy * 14) : 0;
-              ctx.fillText(glyph, f.x, f.y + bob);
+              ctx.shadowBlur = isDark ? (6 + f.happy * 8) : 0;
+              ctx.fillText(glyph, Math.round(f.x), Math.round(f.y + bob));
             }
 
             // 6. Floating pops (#N feeding number, <3, ♪)
             for (var p = pond.pops.length - 1; p >= 0; p--) {
               var pop = pond.pops[p];
-              pop.y -= 0.65;
-              pop.life -= 0.022;
+              pop.y -= 0.6;
+              pop.life -= 0.024;
               if (pop.life <= 0) { pond.pops.splice(p, 1); continue; }
               ctx.shadowBlur = 0;
-              ctx.font = '700 12.5px "JetBrains Mono", ui-monospace, monospace';
+              ctx.font = '600 11.5px "JetBrains Mono", ui-monospace, monospace';
               var color = pop.tone === 'pink'
                 ? (isDark ? 'rgba(251,113,133,' : 'rgba(219,39,119,')
                 : pop.tone === 'cyan'
                   ? (isDark ? 'rgba(56,232,255,' : 'rgba(2,132,199,')
                   : (isDark ? 'rgba(253,224,71,' : 'rgba(217,119,6,');
               ctx.fillStyle = color + pop.life + ')';
-              ctx.fillText(pop.text, pop.x, pop.y);
+              ctx.fillText(pop.text, Math.round(pop.x), Math.round(pop.y));
             }
 
             ctx.restore();
@@ -1014,6 +1018,13 @@
           }
 
           window.addEventListener('resize', syncSize);
+          window.addEventListener('load', syncSize);
+          if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(syncSize).observe(pondEl);
+          }
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(syncSize);
+          }
           syncSize();
           initPond();
           requestAnimationFrame(tick);
